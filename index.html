@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Kelly Daniel" />
+    <title>Bear Ninja Hunter - Prototype</title>
+  </head>
+  <body>
+    <p id="result">
+      Your results will appear here after you enter your information.
+    </p>
+
+    <script type="text/javascript">
+      // -----------------------------------------------
+      // Bear Ninja Hunter - Prototype Version 2
+      // Author: Kelly Daniel
+      // Description: Collects player name and choice,
+      // displays computer's (hard-coded) choice,
+      // playerSelection evaluated and game results displayed.
+      // -----------------------------------------------
+
+      // Prompt the player to enter their name
+      let playerName = prompt(
+        "Welcome to Bear Hunter Ninja! Please enter your name to get started:"
+      );
+
+      // What if left blank? Call them a default of "Challenger". Will use if expand on this.
+
+      // Alert to greet the player using their name
+      // **The apostrophe s/b: ' Let\'s Play!!' **Everytime I save, it changes to double "" and removes \**
+      alert("Hi " + playerName + " Let's Play!!");
+
+      // Prompt for the player's choice (Bear, Ninja, or Hunter)
+      let playerSelection = prompt("Who are you: Bear, Ninja, or Hunter?");
+      // Hard-code the computer's choice to "Bear"
+      const computerSelection = "Bear";
+      let resultMessage = "";
+
+      // Switch for playerSelection and computerSelection remains Bear
+      switch (playerSelection) {
+        case "Bear":
+          if (computerSelection === "Bear") {
+            resultMessage = "It's a tie!";
+          } else {
+            resultMessage = "It's a tie!";
+          }
+          break;
+        case "Ninja":
+          if (computerSelection === "Bear") {
+            resultMessage = "You Lose!";
+          } else {
+            resultMessage = "You Lose!";
+          }
+          break;
+        case "Hunter":
+          if (computerSelection === "Bear") {
+            resultMessage = "You WIN!!";
+          } else {
+            resultMessage = "You WIN!";
+          }
+          break;
+      }
+
+      // Includes both the player's and computer's choices
+      const gameMessage = `${playerName}, You picked ${playerSelection}!
+      The computer picked ${computerSelection}! ${resultMessage}`;
+
+      // Display the same message in the console
+      console.log(
+        playerName +
+          ", You picked " +
+          playerSelection +
+          "! The computer picked " +
+          computerSelection +
+          "! " +
+          resultMessage
+      );
+
+      // Display the message on the HTML page using innerHTML
+      document.getElementById("result").innerHTML = gameMessage;
+    </script>
+  </body>
+</html>
